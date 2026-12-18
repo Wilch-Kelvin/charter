@@ -1,6 +1,6 @@
 # Charter
 
-**Practice and squad management for youth sports coaches.**
+**The training and match book for youth soccer coaches.**
 
 Charter is an offline-first Progressive Web App (PWA) built for coaches who want a fast, no-fuss way to plan sessions, take attendance, log matches, and track every player's development — with zero internet required on the sideline.
 
@@ -45,63 +45,73 @@ Charter is an offline-first Progressive Web App (PWA) built for coaches who want
 
 | Layer | Technology |
 |---|---|
-| UI framework | **React 19** (functional components, hooks) |
-| Build tool | **Vite 8** (with Rolldown bundler) |
-| Styling | **CSS custom properties** (design tokens, no Tailwind) |
-| Fonts | **Space Grotesk**, **IBM Plex Sans**, **IBM Plex Mono** (Google Fonts) |
-| Routing | **React Router v7** (HashRouter for static hosting) |
-| Offline | Manual **Service Worker** (`public/sw.js`) — cache-first for assets, network-first for navigation |
-| Data | **localStorage** — fully offline, no backend |
-| Icons | Inline SVG component (`src/components/Ic.jsx`) |
-| Hosting | **Netlify** (static, `dist/`) |
-| Language | **JavaScript** (JSX) |
+| Language | **TypeScript** (strict, no `any`) |
+| UI | **React 19**, **React Router 7** (HashRouter for static hosting) |
+| Build | **Vite 8** |
+| Data | **localStorage**, validated and normalised with **Zod** |
+| Styling | **CSS custom properties** (design tokens in `src/index.css`) |
+| Fonts | **Space Grotesk**, **IBM Plex Sans**, **IBM Plex Mono** |
+| Offline | Service worker (`public/sw.js`), registered in production builds |
+| Tests | **Vitest** (core logic and storage) |
+| Hosting | **Netlify** (static `dist/`) |
 
 ---
 
-## Project structure
+## Architecture
+
+Dependencies point one way: `features` and `ui` use `app`, `storage` and `core`; `core` uses nothing but Zod.
 
 ```
 src/
-  App.jsx              — root: onboarding, splash, routing, update banner
-  index.css            — full design token system + utility classes
-  components/
-    BottomNav.jsx      — tab navigation
-    Ic.jsx             — inline SVG icon component
-    Splash.jsx         — animated intro screen
-    RegisterModal.jsx  — fullscreen attendance taking
-    DrillPicker.jsx    — drill search and selection sheet
-    AddDrillModal.jsx  — custom drill creator
-  pages/
-    Squad.jsx          — roster + attendance overview
-    Sessions.jsx       — session planning and logging
-    Matches.jsx        — match tracking and season stats
-    Settings.jsx       — team setup, backup, and restore
-    PlayerProfile.jsx  — individual player editing and history
-  lib/
-    localStorage.js    — typed CRUD helpers for all data
-    sampleData.js      — demo squad loader for onboarding
-    drillLibrary.js    — built-in drill catalogue
+  core/        Pure TypeScript: no React, no DOM, no storage. Tested.
+    schema.ts      Zod schemas = the saved-data contract (types come from here)
+    dates.ts       Local calendar days (never UTC)
+    attendance.ts  Rates, recent dots, register target
+    matches.ts     Results, season record, goals/assists, player totals
+    drills.ts      Drill library helpers; drillLibrary.ts holds the 70 drills
+    backup.ts      Backup file format, restore parsing, attendance report
+    players.ts, collections.ts, sampleData.ts
+  storage/     The repository: one in-memory snapshot of all data, written
+               to localStorage on change; storage is injected (tests use a Map)
+  app/         App shell, routes, useData() hook, service worker registration
+  features/    One folder per area: squad, sessions, matches, settings, onboarding
+  ui/          Shared pieces: Icon, Sheet/FullScreen, BottomNav, Splash
 public/
-  sw.js                — service worker (cache-first PWA)
-  manifest.json        — PWA web app manifest
+  sw.js, manifest.json
 ```
+
+**Rules:** logic goes in `core` with a test beside it; screens read data with `useData()` and write through `repo`; saved field names never change (add optional fields only); deletes are soft (`deleted_at`).
+
+`core` has no browser dependencies so it can move into a shared `packages/core` when a mobile app arrives.
 
 ---
 
 ## Getting started (development)
 
+Needs Node 20 or newer.
+
 ```bash
 npm install
-npm run dev
+npm run dev            # http://localhost:5173
+npm run dev -- --host  # also reachable from a phone on the same Wi-Fi
 ```
 
-Build for production:
+Build and preview production:
 
 ```bash
 npm run build
+npm run preview
 ```
 
-The `dist/` folder is ready to deploy to any static host (Netlify, Vercel, GitHub Pages).
+Checks (run all before calling anything done):
+
+```bash
+npm run check   # lint, typecheck, test, build
+```
+
+`dist/` is build output (git-ignored) and deploys to any static host (Netlify, Vercel, GitHub Pages).
+
+Data lives in the browser's `localStorage`, so clearing site data resets the app. Use **Setup → Export backup** first.
 
 ---
 

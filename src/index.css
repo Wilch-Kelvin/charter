@@ -201,3 +201,17 @@ input:not(.sinp):not(.inp):focus, select:focus { border-color: var(--lime) }
 .cat-defending   { background: var(--lime-d);   color: var(--lime) }
 .cat-ssg         { background: var(--teal-d);   color: var(--teal) }
 .cat-cooldown    { background: rgba(90,93,104,.15); color: var(--txt2) }
+
+/* ── Shared pieces added in the TypeScript restructure ── */
+.icon-btn { background: none; border: none; cursor: pointer; color: var(--txt2); padding: 4px; display: inline-flex; border-radius: 6px }
+.mfoot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border2); flex-shrink: 0 }
+.pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap }
+.cat-custom { background: var(--amber-d); color: var(--amber) }
+.chip { padding: 5px 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; flex-shrink: 0; border: 1px solid var(--border); background: var(--bg3); color: var(--txt2); cursor: pointer; font-family: inherit }
+.chip.active { background: var(--lime); border-color: var(--lime); color: #0e0e10; font-weight: 600 }
+.mini { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: 'IBM Plex Mono', monospace; border: 1px solid var(--border); background: var(--bg3); color: var(--txt2) }
+.link-btn { padding: 4px 10px; background: var(--bg3); border: 1px solid var(--border); color: var(--blue); font-size: 12px; font-weight: 600; border-radius: 6px; cursor: pointer; font-family: inherit }
+.danger-btn { width: 100%; padding: 10px; background: var(--red-d); color: var(--red); border: 1px solid rgba(255,92,92,.2); font-weight: 600; border-radius: 10px; cursor: pointer; font-family: inherit }
+.ghost-btn { width: 100%; padding: 12px; background: var(--bg2); color: var(--txt); border: 1px solid var(--border); font-weight: 600; border-radius: 12px; cursor: pointer; font-family: inherit }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important } }
