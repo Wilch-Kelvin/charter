@@ -3,7 +3,7 @@ import type { ReactElement } from 'react'
 export type IconName =
   | 'squad' | 'sessions' | 'matches' | 'settings' | 'plus' | 'x' | 'check' | 'chevron'
   | 'back' | 'search' | 'trash' | 'up' | 'down' | 'warn' | 'edit' | 'export' | 'phone'
-  | 'clock' | 'users'
+  | 'drills' | 'clock' | 'users'
 
 interface IconProps {
   /** Which icon. */
@@ -17,6 +17,7 @@ interface IconProps {
 function paths(c: string): Record<IconName, ReactElement> {
   return {
     squad: <><circle cx="9" cy="7" r="3" stroke={c} strokeWidth="1.5" fill="none"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6" stroke={c} strokeWidth="1.5" fill="none" strokeLinecap="round"/><circle cx="17" cy="8" r="2.5" stroke={c} strokeWidth="1.5" fill="none"/><path d="M20 20c0-3.5-1.5-5-3-5.5" stroke={c} strokeWidth="1.5" fill="none" strokeLinecap="round"/></>,
+    drills: <path d="M3 20h18M5 20 11 4q1-2 2 0l6 16M9 10h6M7 15h10" fill="none" stroke={c} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/>,
     sessions: <><rect x="4" y="3" width="14" height="18" rx="2" stroke={c} strokeWidth="1.5" fill="none"/><path d="M8 8h6M8 12h4M8 16h5" stroke={c} strokeWidth="1.5" strokeLinecap="round"/></>,
     matches: <><circle cx="12" cy="12" r="9" stroke={c} strokeWidth="1.5" fill="none"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" stroke={c} strokeWidth="1.5" strokeLinecap="round"/></>,
     settings: <><circle cx="12" cy="12" r="3" stroke={c} strokeWidth="1.5" fill="none"/><path d="M12 2v2M12 20v2M4.22 4.22l1.41 1.41M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.41-1.41M18.36 5.64l1.42-1.42" stroke={c} strokeWidth="1.5" strokeLinecap="round"/></>,
