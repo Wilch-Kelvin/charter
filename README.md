@@ -47,7 +47,7 @@ Charter is an offline-first Progressive Web App (PWA) built for coaches who want
 |---|---|
 | UI framework | **React 19** (functional components, hooks) |
 | Build tool | **Vite 8** (with Rolldown bundler) |
-| Styling | **CSS custom properties** (design tokens, no Tailwind) |
+| Styling | **CSS custom properties** (design tokens in `src/index.css`) |
 | Fonts | **Space Grotesk**, **IBM Plex Sans**, **IBM Plex Mono** (Google Fonts) |
 | Routing | **React Router v7** (HashRouter for static hosting) |
 | Offline | Manual **Service Worker** (`public/sw.js`) — cache-first for assets, network-first for navigation |
@@ -90,18 +90,24 @@ public/
 
 ## Getting started (development)
 
+Needs Node 20 or newer.
+
 ```bash
 npm install
-npm run dev
+npm run dev            # http://localhost:5173
+npm run dev -- --host  # also reachable from a phone on the same Wi-Fi
 ```
 
-Build for production:
+Build and preview production:
 
 ```bash
 npm run build
+npm run preview
 ```
 
-The `dist/` folder is ready to deploy to any static host (Netlify, Vercel, GitHub Pages).
+`dist/` is build output (git-ignored) and deploys to any static host (Netlify, Vercel, GitHub Pages).
+
+Data lives in the browser's `localStorage`, so clearing site data resets the app. Use **Setup → Export backup** first.
 
 ---
 

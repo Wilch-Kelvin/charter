@@ -206,4 +206,4 @@ Free plan drives individual coach adoption. Club plan sells to the club director
 
 **GitHub repo:** TBD
 **Supabase:** Not needed for MVP
-**Live URL:** TBD (Replit deployment)
+**Live URL:** https://glittering-capybara-2bffda.netlify.app (Netlify)
