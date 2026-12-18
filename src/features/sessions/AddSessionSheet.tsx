@@ -8,10 +8,10 @@ import { Field, Sheet } from '../../ui/Modal'
 import { DrillPicker } from './DrillPicker'
 import { DrillPlan } from './DrillPlan'
 
-export function AddSessionSheet({ onClose }: { onClose: () => void }) {
+export function AddSessionSheet({ onClose, initialPlan = [], onSaved }: { onClose: () => void; initialPlan?: DrillRef[]; onSaved?: () => void }) {
   const { customDrills, settings } = useData()
   const [form, setForm] = useState({ date: localToday(), theme: '', location: settings.home_ground, duration_minutes: 60 })
-  const [plan, setPlan] = useState<DrillRef[]>([])
+  const [plan, setPlan] = useState<DrillRef[]>(initialPlan)
   const [picking, setPicking] = useState(false)
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => setForm((f) => ({ ...f, [key]: value }))
 
@@ -19,6 +19,7 @@ export function AddSessionSheet({ onClose }: { onClose: () => void }) {
     if (!form.date) return
     repo.addSession({ ...form, drills: plan, attendance: [], status: 'planned', post_session_notes: '' })
     onClose()
+    onSaved?.()
   }
 
   return (

@@ -4,6 +4,7 @@ import { Icon, type IconName } from './Icon'
 const tabs: readonly { to: string; icon: IconName; label: string }[] = [
   { to: '/squad',    icon: 'squad',    label: 'Squad' },
   { to: '/sessions', icon: 'sessions', label: 'Sessions' },
+  { to: '/drills',   icon: 'drills',   label: 'Drills' },
   { to: '/matches',  icon: 'matches',  label: 'Matches' },
   { to: '/settings', icon: 'settings', label: 'Setup' },
 ]

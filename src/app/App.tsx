@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { MatchesPage } from '../features/matches/MatchesPage'
 import { Onboarding } from '../features/onboarding/Onboarding'
+import { DrillsPage } from '../features/sessions/DrillsPage'
 import { SessionsPage } from '../features/sessions/SessionsPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { PlayerProfilePage } from '../features/squad/PlayerProfilePage'
@@ -70,6 +71,7 @@ function InstallPrompt() {
 
 function FeedbackButton() {
   const { pathname } = useLocation()
+  if (pathname !== '/settings') return null
   const href = `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`[Charter Beta] Feedback - ${pathname}`)}&body=${encodeURIComponent(`Screen: ${pathname}\nTime: ${new Date().toLocaleString('en-US')}\nApp: Charter v${__APP_VERSION__}\n\n---\nFeedback:\n\n`)}`
   return (
     <a href={href} aria-label="Send beta feedback" title="Send beta feedback" style={{ position: 'fixed', bottom: 90, left: 16, zIndex: 30, width: 40, height: 40, borderRadius: '50%', background: 'var(--bg2)', border: '1.5px solid var(--border)', color: 'var(--txt2)', fontSize: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 12px rgba(0,0,0,0.35)', textDecoration: 'none' }}>
@@ -106,6 +108,7 @@ export function App() {
           <Route path="/" element={<Navigate to="/squad" replace />} />
           <Route path="/squad" element={<Tab><SquadPage /></Tab>} />
           <Route path="/sessions" element={<Tab><SessionsPage /></Tab>} />
+          <Route path="/drills" element={<Tab><DrillsPage /></Tab>} />
           <Route path="/matches" element={<Tab><MatchesPage /></Tab>} />
           <Route path="/settings" element={<Tab><SettingsPage /></Tab>} />
           <Route path="/player/:id" element={<PlayerProfilePage />} />
