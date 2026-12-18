@@ -117,7 +117,7 @@ Data lives in the browser's `localStorage`, so clearing site data resets the app
 
 ## Live app
 
-Hosted at: **[glittering-capybara-2bffda.netlify.app](https://glittering-capybara-2bffda.netlify.app)**
+Hosted at: **[charter-v1.netlify.app](https://charter-v1.netlify.app)**
 
 ---
 

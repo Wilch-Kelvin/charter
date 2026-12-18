@@ -2,13 +2,14 @@
 // Strategy: Cache-first for assets, network-first for navigation
 // All assets are dynamically cached on first fetch — works with Vite's hashed filenames
 
-const CACHE_NAME = 'charter-v1.0.0';
+const CACHE_NAME = 'charter-v3.0.1';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './favicon.svg',
+  './icon-192.png', './icon-512.png',
 ];
 
 // ─── Install ──────────────────────────────────────────────────────────────────
